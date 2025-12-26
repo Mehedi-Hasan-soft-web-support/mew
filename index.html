@@ -1,0 +1,1023 @@
+
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤝 অনাথসেবা | Street Children Food Distribution System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #059669;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+            --dark: #1e293b;
+            --light: #f1f5f9;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #2b8781, #1b3485);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(322deg, #263125 0%, #68e1b4 100%);
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--dark);
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: var(--light);
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: var(--secondary);
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #1e40af;
+        }
+
+        .btn-success {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .emergency-alert {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .donation-option {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid var(--light);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .donation-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .donation-option.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .impact-counter {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary);
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .map-placeholder {
+            height: 400px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: var(--secondary);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+
+        .filter-section {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .donation-text {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .donation-text h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .donation-text p {
+            margin-bottom: 0.8rem;
+            line-height: 1.8;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .police-login {
+            max-width: 400px;
+            margin: 4rem auto;
+        }
+
+        .live-feed {
+            background: #000;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .live-badge {
+            display: inline-block;
+            background: var(--danger);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .filter-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">🤝 অনাথসেবা</div>
+                <ul class="nav-links">
+                    
+                    <li><a onclick="showSection('home')">Home</a></li>
+                    <li><a onclick="showSection('tracking')">Tracking</a></li>
+                    <li><a onclick="showSection('tender')">Tender</a></li>
+                    <li><a onclick="showSection('donation')">Donation</a></li>
+                    <li><a onclick="showSection('police')">Police Portal</a></li>
+                    <li>
+    <a href="https://mehedi-hasan-soft-web-support.github.io/SDG/" 
+       target="_blank" 
+       rel="noopener noreferrer">
+       SDG Charter
+    </a>
+</li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <div id="home" class="page-section active">
+        <div class="hero">
+            <div class="container">
+                <h1>ক্ষুধামুক্ত শিশুই হোক আমাদের অঙ্গীকার</h1>
+                <p>RFID-ভিত্তিক স্মার্ট খাদ্য বিতরণ ও নিরাপত্তা ব্যবস্থা</p>
+                <div class="impact-counter" id="impactCounter">1,250</div>
+                <p>শিশুদের নিরাপদে খাবার সরবরাহ করা হয়েছে</p>
+            </div>
+        </div>
+
+        <div class="container section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="todayMeals">47</span>
+                    <span class="stat-label">আজকের খাবার বিতরণ</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="monthMeals">1,250</span>
+                    <span class="stat-label">এই মাসে মোট</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="activeMachines">12</span>
+                    <span class="stat-label">সক্রিয় ভেন্ডিং মেশিন</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="emergencyHandled">3</span>
+                    <span class="stat-label">জরুরি সতর্কতা পরিচালিত</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">ভেন্ডিং মেশিন লোকেশন</h2>
+               <div class="map-placeholder" style="padding:0; overflow:hidden;">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14609.36137408862!2d90.40860609554413!3d23.735239800267383!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b85c4ff4a595%3A0xe44a0b0603ae39c2!2sMotijheel%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1766492443000!5m2!1sen!2sbd"
+        width="100%"
+        height="100%"
+        style="border:0; border-radius:10px;"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- TRACKING SECTION -->
+    <div id="tracking" class="page-section">
+        <div class="container section">
+            <h2 class="section-title">Smart খাদ্য বিতরণ ট্র্যাকার</h2>
+            
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label>তারিখ থেকে</label>
+                    <input type="date" id="dateFrom" value="2025-12-20">
+                </div>
+                <div class="filter-group">
+                    <label>তারিখ পর্যন্ত</label>
+                    <input type="date" id="dateTo" value="2025-12-23">
+                </div>
+                <div class="filter-group">
+                    <label>মেশিন নির্বাচন করুন</label>
+                    <select id="machineFilter">
+                        <option value="all">সব মেশিন</option>
+                        <option value="VM-DHK-01">VM-DHK-01 (মতিঝিল)</option>
+                        <option value="VM-DHK-02">VM-DHK-02 (কমলাপুর)</option>
+                        <option value="VM-DHK-03">VM-DHK-03 (সদরঘাট)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <button class="btn btn-primary" onclick="filterData()">ফিল্টার করুন</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>শিশুদের খাবার গ্রহণের তালিকা</h3>
+                <div class="alert alert-info">
+                    মোট <strong id="totalRecords">47</strong> জন শিশু খাবার নিয়েছে
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ক্রমিক</th>
+                                <th>RFID কার্ড</th>
+                                <th>তারিখ ও সময়</th>
+                                <th>দৈনিক গণনা</th>
+                                <th>মেশিন ID</th>
+                                <th>লোকেশন</th>
+                                <th>স্ট্যাটাস</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trackingTable">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>যে শিশুরা আজ খাবার নেয়নি</h3>
+                <div class="alert alert-info">
+                    <strong>12</strong> জন শিশু আজ এখনো খাবার নেয়নি
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>RFID কার্ড</th>
+                                <th>শেষ খাবার</th>
+                                <th>মিস করা দিন</th>
+                                <th>সাধারণ লোকেশন</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>RFID-0045</td>
+                                <td>21 Dec 2025</td>
+                                <td>2 দিন</td>
+                                <td>মতিঝিল, ঢাকা</td>
+                            </tr>
+                            <tr>
+                                <td>RFID-0067</td>
+                                <td>22 Dec 2025</td>
+                                <td>1 দিন</td>
+                                <td>সদরঘাট, ঢাকা</td>
+                            </tr>
+                            <tr>
+                                <td>RFID-0089</td>
+                                <td>20 Dec 2025</td>
+                                <td>3 দিন</td>
+                                <td>কমলাপুর, ঢাকা</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TENDER SECTION -->
+    <div id="tender" class="page-section">
+        <div class="container section">
+            <h2 class="section-title">🍛 রেস্তোরাঁ ই-টেন্ডার সিস্টেম</h2>
+            
+            <div class="card">
+                <div class="alert alert-success">
+                    <strong>নতুন টেন্ডার:</strong> জানুয়ারি 2026 মাসিক খাদ্য সরবরাহ - শেষ তারিখ: 31 ডিসেম্বর 2025
+                </div>
+
+                <div style="margin: 2rem 0; padding: 1.5rem; background: #f8fafc; border-radius: 8px;">
+                    <h3 style="margin-bottom: 1rem;">টেন্ডারের বিবরণ</h3>
+                    <p><strong>📦 পরিমাণ:</strong> 15,000 খাবার/মাস (প্রতিদিন প্রায় 500 খাবার)</p>
+                    <p><strong>🥗 পুষ্টির প্রয়োজনীয়তা:</strong> 400-500 ক্যালোরি, প্রোটিন 15g+, ভিটামিন A, C সমৃদ্ধ</p>
+                    <p><strong>💰 বাজেট রেঞ্জ:</strong> ৳30-50 প্রতি খাবার</p>
+                    <p><strong>⏰ শেষ তারিখ:</strong> 31 ডিসেম্বর 2025, রাত 11:59 PM</p>
+                    <p><strong>📋 শর্তাবলী:</strong> খাদ্য নিরাপত্তা লাইসেন্স, স্বাস্থ্যসম্মত পরিবেশ, সময়মতো সরবরাহ</p>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem 0;">বিড জমা দিন</h3>
+                <form id="tenderForm" onsubmit="submitTender(event)">
+                    <div class="form-group">
+                        <label>রেস্তোরাঁর নাম *</label>
+                        <input type="text" id="restaurantName" placeholder="উদাহরণ: সোনালী রেস্তোরাঁ" required>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>যোগাযোগ নম্বর *</label>
+                            <input type="tel" id="phone" placeholder="01712345678" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ইমেইল *</label>
+                            <input type="email" id="email" placeholder="restaurant@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>প্রতি খাবারের মূল্য (৳) *</label>
+                        <input type="number" id="pricePerMeal" placeholder="উদাহরণ: 35" min="30" max="50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>প্রস্তাবিত মেনু *</label>
+                        <textarea id="menu" placeholder="উদাহরণ: ভাত (150g), ডাল (50g), সবজি (100g), ডিম (1টি), কলা (1টি)
+ক্যালোরি: 450, প্রোটিন: 18g, ভিটামিন A & C সমৃদ্ধ" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>পূর্ববর্তী অভিজ্ঞতা</label>
+                        <textarea id="experience" placeholder="আপনার অভিজ্ঞতা, লাইসেন্স নম্বর, এবং রেফারেন্স সম্পর্কে লিখুন"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>খাদ্য নিরাপত্তা লাইসেন্স নম্বর *</label>
+                        <input type="text" id="license" placeholder="উদাহরণ: FSL-123456" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">📤 বিড জমা দিন</button>
+                </form>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>পূর্ববর্তী টেন্ডার বিজয়ী</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>রেস্তোরাঁ</th>
+                                <th>মাস</th>
+                                <th>মূল্য</th>
+                                <th>রেটিং</th>
+                                <th>পারফরম্যান্স</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>সোনালী রেস্তোরাঁ</td>
+                                <td>ডিসেম্বর 2025</td>
+                                <td>৳38/খাবার</td>
+                                <td>⭐⭐⭐⭐⭐ 4.8</td>
+                                <td><span class="badge badge-success">চমৎকার</span></td>
+                            </tr>
+                            <tr>
+                                <td>প্রীতি ক্যাটারিং</td>
+                                <td>নভেম্বর 2025</td>
+                                <td>৳42/খাবার</td>
+                                <td>⭐⭐⭐⭐ 4.5</td>
+                                <td><span class="badge badge-success">ভালো</span></td>
+                            </tr>
+                            <tr>
+                                <td>খাদ্য সেবা লিমিটেড</td>
+                                <td>অক্টোবর 2025</td>
+                                <td>৳40/খাবার</td>
+                                <td>⭐⭐⭐⭐ 4.3</td>
+                                <td><span class="badge badge-success">ভালো</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DONATION SECTION -->
+    <div id="donation" class="page-section">
+        <div class="container section">
+            <h2 class="section-title">💝 দান করুন - একটি শিশুর জীবন বদলে দিন</h2>
+            
+            <div class="donation-text">
+                <h3>কেন আপনার দান গুরুত্বপূর্ণ?</h3>
+                <p>🌟 <strong>প্রতিদিন হাজারো পথশিশু ক্ষুধার্ত ঘুমাতে যায়।</strong> আপনার একটি ছোট্ট দান একটি শিশুর জীবনে বড় পরিবর্তন আনতে পারে।</p>
+                
+                <p>🍚 <strong>মাত্র ৩৫ টাকায়</strong> একটি শিশু একবেলা পুষ্টিকর খাবার পাবে - ভাত, ডাল, সবজি, ডিম এবং ফল সহ।</p>
+                
+                <p>🔒 <strong>১০০% স্বচ্ছতা:</strong> আপনার দানের প্রতিটি টাকা কোথায় খরচ হচ্ছে তা RFID সিস্টেম দিয়ে ট্র্যাক করা হয়। আপনি যেকোনো সময় দেখতে পারবেন কতজন শিশু আপনার দানের মাধ্যমে খাবার পেয়েছে।</p>
+                
+                <p>🛡️ <strong>শুধু খাবারই নয়, নিরাপত্তাও:</strong> আমাদের ভেন্ডিং মেশিনে জরুরি বোতাম আছে যা পথশিশুদের নির্যাতন থেকে রক্ষা করে। আপনার দান তাদের খাবার ও নিরাপত্তা দুটোই নিশ্চিত করে।</p>
+                
+                <p>💚 <strong>SDG লক্ষ্য পূরণে সহায়তা:</strong> আপনার দান জাতিসংঘের টেকসই উন্নয়ন লক্ষ্য (SDG 2: Zero Hunger এবং SDG 16: Peace & Justice) অর্জনে অবদান রাখবে।</p>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem;">দানের অপশন নির্বাচন করুন</h3>
+                <div class="grid-2">
+                    <div class="donation-option" onclick="selectDonation(this, 500)">
+                        <h4>৳500</h4>
+                        <p>14 জন শিশুকে 1 দিনের খাবার</p>
+                    </div>
+                    <div class="donation-option" onclick="selectDonation(this, 1000)">
+                        <h4>৳1,000</h4>
+                        <p>28 জন শিশুকে 1 দিনের খাবার</p>
+                    </div>
+                    <div class="donation-option" onclick="selectDonation(this, 3000)">
+                        <h4>৳3,000</h4>
+                        <p>1 শিশুকে 1 মাসের খাবার</p>
+                    </div>
+                    <div class="donation-option" onclick="selectDonation(this, 50000)">
+                        <h4>৳50,000</h4>
+                        <p>1টি মেশিন স্পন্সর</p>
+                    </div>
+                </div>
+
+                <form id="donationForm" onsubmit="submitDonation(event)" style="margin-top: 2rem;">
+                    <div class="form-group">
+                        <label>দানের পরিমাণ (৳) *</label>
+                        <input type="number" id="donationAmount" placeholder="উদাহরণ: 1000" min="100" required>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>আপনার নাম *</label>
+                            <input type="text" id="donorName" placeholder="আপনার নাম লিখুন" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ইমেইল *</label>
+                            <input type="email" id="donorEmail" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>ফোন নম্বর</label>
+                        <input type="tel" id="donorPhone" placeholder="01712345678">
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width: 100%; font-size: 1.1rem; padding: 1rem;">
+                        💚 এখনই দান করুন
+                    </button>
+                </form>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>দানের স্বচ্ছতা ড্যাশবোর্ড</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">৳4,52,000</span>
+                        <span class="stat-label">মোট দান সংগৃহীত</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">12,914</span>
+                        <span class="stat-label">খাবার সরবরাহ করা হয়েছে</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">৳35</span>
+                        <span class="stat-label">প্রতি খাবারের খরচ</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">245</span>
+                        <span class="stat-label">দাতার সংখ্যা</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- POLICE PORTAL SECTION -->
+    <div id="police" class="page-section">
+        <div class="container section">
+            <h2 class="section-title">👮 পুলিশ পোর্টাল - লাইভ মনিটরিং</h2>
+            
+            <div class="emergency-alert">
+                <h3>🚨 সক্রিয় জরুরি সতর্কতা</h3>
+                <p><strong>লোকেশন:</strong> VM-DHK-01, মতিঝিল, ঢাকা</p>
+                <p><strong>সময়:</strong> 23 Dec 2025, 3:42 PM (15 মিনিট আগে)</p>
+                <p><strong>স্ট্যাটাস:</strong> পুলিশ সাড়া দিয়েছে ✅</p>
+            </div>
+
+            <div class="grid-2">
+<div class="card">
+    <h3>📹 লাইভ ক্যামেরা ফিড</h3>
+    <div class="live-feed" style="padding: 1rem; background: #000; border-radius: 10px; text-align: center;">
+        <span class="live-badge" style="display:inline-block; background:#dc2626; color:#fff; padding:0.5rem 1rem; border-radius:20px; margin-bottom:1rem; animation:pulse 2s infinite;">🔴 LIVE</span>
+        
+        <div style="position: relative; width: 100%; max-width: 400px; aspect-ratio: 16/9; margin: 0 auto; border-radius: 10px; overflow: hidden; background: #000;">
+            <img src="http://192.168.0.118/stream" 
+                 alt="ESP32-CAM Live Feed" 
+                 style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
+
+        <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: center;">
+            <button class="btn btn-primary" style="flex: 1;">🎤 মাইক চালু করুন</button>
+            <button class="btn btn-danger" style="flex: 1;">⏺️ রেকর্ড করুন</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+                <div class="card">
+                    <h3>📍 মেশিন লোকেশন</h3>
+                    <div style="background: #e2e8f0; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                        <p><strong>মেশিন ID:</strong> VM-DHK-01</p>
+                        <p><strong>ঠিকানা:</strong> IUBAT, Dhaka</p>
+                        <p><strong>স্থানাঙ্ক:</strong> 23.7337° N, 90.4181° E</p>
+                        <p><strong>নিকটতম থানা:</strong> Kamarpara(0.8 km)</p>
+                    </div>
+                    
+                    <h4>ইন্সিডেন্ট রিপোর্ট</h4>
+                    <form onsubmit="submitIncident(event)">
+                        <div class="form-group">
+                            <label>অফিসারের নাম</label>
+                            <input type="text" placeholder="SI মোহাম্মদ রহিম">
+                        </div>
+                        <div class="form-group">
+                            <label>অ্যাকশন নেওয়া হয়েছে</label>
+                            <textarea placeholder="ঘটনাস্থলে পৌঁছে শিশুকে নিরাপদ করা হয়েছে..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success" style="width: 100%;">✅ রিপোর্ট জমা দিন</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>জরুরি ইতিহাস</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>তারিখ ও সময়</th>
+                                <th>মেশিন ID</th>
+                                <th>লোকেশন</th>
+                                <th>সাড়া সময়</th>
+                                <th>অফিসার</th>
+                                <th>স্ট্যাটাস</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>23 Dec, 3:42 PM</td>
+                                <td>VM-DHK-01</td>
+                                <td>মতিঝিল</td>
+                                <td>4 মিনিট</td>
+                                <td>SI রহিম</td>
+                                <td><span class="badge badge-warning">চলমান</span></td>
+                            </tr>
+                            <tr>
+                                <td>20 Dec, 9:15 PM</td>
+                                <td>VM-DHK-03</td>
+                                <td>সদরঘাট</td>
+                                <td>6 মিনিট</td>
+                                <td>SI করিম</td>
+                                <td><span class="badge badge-success">সমাধান</span></td>
+                            </tr>
+                            <tr>
+                                <td>18 Dec, 11:30 AM</td>
+                                <td>VM-DHK-02</td>
+                                <td>কমলাপুর</td>
+                                <td>3 মিনিট</td>
+                                <td>ASI সালাম</td>
+                                <td><span class="badge badge-success">সমাধান</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demo data for tracking
+        const demoData = [
+            {rfid: 'RFID-0001', date: '2025-12-23', time: '12:30 PM', count: '1/3', machine: 'VM-DHK-01', location: 'মতিঝিল'},
+            {rfid: 'RFID-0023', date: '2025-12-23', time: '11:45 AM', count: '2/3', machine: 'VM-DHK-03', location: 'সদরঘাট'},
+            {rfid: 'RFID-0087', date: '2025-12-23', time: '10:15 AM', count: '1/3', machine: 'VM-DHK-02', location: 'কমলাপুর'},
+            {rfid: 'RFID-0034', date: '2025-12-23', time: '09:30 AM', count: '1/3', machine: 'VM-DHK-01', location: 'মতিঝিল'},
+            {rfid: 'RFID-0056', date: '2025-12-23', time: '08:45 AM', count: '3/3', machine: 'VM-DHK-03', location: 'সদরঘাট'},
+            {rfid: 'RFID-0012', date: '2025-12-22', time: '07:20 PM', count: '2/3', machine: 'VM-DHK-02', location: 'কমলাপুর'},
+            {rfid: 'RFID-0078', date: '2025-12-22', time: '06:15 PM', count: '1/3', machine: 'VM-DHK-01', location: 'মতিঝিল'},
+            {rfid: 'RFID-0045', date: '2025-12-22', time: '05:30 PM', count: '3/3', machine: 'VM-DHK-03', location: 'সদরঘাট'},
+            {rfid: 'RFID-0091', date: '2025-12-22', time: '04:45 PM', count: '2/3', machine: 'VM-DHK-02', location: 'কমলাপুর'},
+            {rfid: 'RFID-0029', date: '2025-12-22', time: '03:20 PM', count: '1/3', machine: 'VM-DHK-01', location: 'মতিঝিল'},
+            {rfid: 'RFID-0067', date: '2025-12-21', time: '02:15 PM', count: '2/3', machine: 'VM-DHK-03', location: 'সদরঘাট'},
+            {rfid: 'RFID-0103', date: '2025-12-21', time: '01:30 PM', count: '1/3', machine: 'VM-DHK-02', location: 'কমলাপুর'},
+            {rfid: 'RFID-0015', date: '2025-12-21', time: '12:45 PM', count: '3/3', machine: 'VM-DHK-01', location: 'মতিঝিল'},
+            {rfid: 'RFID-0082', date: '2025-12-21', time: '11:20 AM', count: '2/3', machine: 'VM-DHK-03', location: 'সদরঘাট'},
+            {rfid: 'RFID-0039', date: '2025-12-21', time: '10:15 AM', count: '1/3', machine: 'VM-DHK-02', location: 'কমলাপুর'},
+            {rfid: 'RFID-0071', date: '2025-12-20', time: '09:30 AM', count: '2/3', machine: 'VM-DHK-01', location: 'মতিঝিল'},
+            {rfid: 'RFID-0094', date: '2025-12-20', time: '08:45 AM', count: '1/3', machine: 'VM-DHK-03', location: 'সদরঘাট'},
+        ];
+
+        let filteredData = [...demoData];
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            if (sectionId === 'tracking') {
+                populateTable();
+            }
+        }
+
+        function populateTable() {
+            const tbody = document.getElementById('trackingTable');
+            tbody.innerHTML = '';
+            
+            filteredData.forEach((item, index) => {
+                const row = `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${item.rfid}</td>
+                        <td>${item.date}, ${item.time}</td>
+                        <td>${item.count}</td>
+                        <td>${item.machine}</td>
+                        <td>${item.location}, ঢাকা</td>
+                        <td><span class="badge badge-success">সফল</span></td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+            
+            document.getElementById('totalRecords').textContent = filteredData.length;
+        }
+
+        function filterData() {
+            const dateFrom = document.getElementById('dateFrom').value;
+            const dateTo = document.getElementById('dateTo').value;
+            const machineFilter = document.getElementById('machineFilter').value;
+            
+            filteredData = demoData.filter(item => {
+                const itemDate = item.date.split(' ').reverse().join('-');
+                const matchesDate = itemDate >= dateFrom && itemDate <= dateTo;
+                const matchesMachine = machineFilter === 'all' || item.machine === machineFilter;
+                return matchesDate && matchesMachine;
+            });
+            
+            populateTable();
+        }
+
+        function submitTender(e) {
+            e.preventDefault();
+            alert('✅ আপনার টেন্ডার সফলভাবে জমা দেওয়া হয়েছে!\n\nরেস্তোরাঁ: ' + document.getElementById('restaurantName').value + '\nমূল্য: ৳' + document.getElementById('pricePerMeal').value + '\n\nআমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।');
+            document.getElementById('tenderForm').reset();
+        }
+
+        function submitDonation(e) {
+            e.preventDefault();
+            const amount = document.getElementById('donationAmount').value;
+            const name = document.getElementById('donorName').value;
+            alert('💚 ধন্যবাদ ' + name + '!\n\nআপনার ৳' + amount + ' টাকার দান সফলভাবে গ্রহণ করা হয়েছে।\n\nএই অর্থ দিয়ে ' + Math.floor(amount/35) + ' জন শিশু খাবার পাবে।\n\nআপনার দানের রসিদ ইমেইলে পাঠানো হবে।');
+            document.getElementById('donationForm').reset();
+        }
+
+        function selectDonation(element, amount) {
+            document.querySelectorAll('.donation-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            document.getElementById('donationAmount').value = amount;
+        }
+
+        function submitIncident(e) {
+            e.preventDefault();
+            alert('✅ ইন্সিডেন্ট রিপোর্ট সফলভাবে জমা দেওয়া হয়েছে।\n\nরিপোর্ট ID: INC-' + Date.now());
+            e.target.reset();
+        }
+
+        // Initialize
+        window.onload = function() {
+            populateTable();
+            
+            // Animate impact counter
+            let counter = 0;
+            const target = 1250;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                counter += increment;
+                if (counter >= target) {
+                    counter = target;
+                    clearInterval(timer);
+                }
+                document.getElementById('impactCounter').textContent = Math.floor(counter).toLocaleString();
+            }, 20);
+        };
+    </script>
+</body>
+</html>
